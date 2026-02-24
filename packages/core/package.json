@@ -1,0 +1,12 @@
+{
+    "name": "@synflow/core",
+    "version": "0.0.0",
+    "main": "./index.ts",
+    "types": "./index.ts",
+    "scripts": {
+        "lint": "eslint ."
+    },
+    "dependencies": {
+        "zustand": "^4.5.0"
+    }
+}

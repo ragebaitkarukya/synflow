@@ -1,0 +1,64 @@
+# SynFlow: MVP to Production Roadmap
+
+## Phase 1: MVP Output (What we are building right now)
+1. **Core Telemetry Tracking:**
+   - Detect Tab Switching frequency.
+   - Detect erratic scrolling.
+   - Combine these signals locally into a dynamic "Fatigue Score" (Zustand).
+2. **Visual Interventions (Shadow DOM injected):**
+   - Automatically trigger Focus Mode based on fatigue.
+   - *Reading Ruler:* Traced to the user's cursor to limit peripheral vision.
+   - *Screen Tint:* Soft yellow/green overlays to reduce harsh blue light.
+   - *Bionic Text:* Emphasizing the first few letters of words dynamically.
+3. **Web Dashboards:**
+   - Real, hooked-up Supabase Postgres database for Auth (Logins).
+   - Minimal data saving to show "Today's Focus Score".
+4. **AI MVP:**
+   - Simple serverless proxy to OpenAI GPT-4o-mini to summarize long webpage blocks into simple bullets.
+
+---
+
+## Phase 2: Path to Production Ready (Post-MVP)
+
+Moving from "demo code" to a fully scalable, secure, and production-tested application involves the following:
+
+### Step 1: Security & Privacy Hardening
+- **Local-Only Guarantee:** Ensure absolutely NO telemetry data (scroll patterns, tab usage) leaves the browser. We will strictly use Chrome Storage API for syncing and clear the `Zustand` state on session end.
+- **Supabase Row Level Security (RLS):** Ensure students, parents, and educators can only fetch their own associated data.
+
+### Step 2: Advanced Telemetry & Machine Learning (TF.js)
+- Upgrade our basic "if tab_switches > 3" heuristic to a trained TensorFlow.js local model.
+- *WebGazer Integration:* Add optional webcam eye-tracking proxy to calculate attention drift (running entirely locally without saving video).
+
+### Step 3: CI/CD & Testing Pipelines
+- **Unit Testing:** Write Jest tests for the `core/telemetry` scoring logic.
+- **E2E Testing:** Setup Playwright to simulate a student browsing Wikipedia, getting distracted, and verifying the Shadow DOM interventions successfully deploy.
+- **GitHub Actions:** Automate Next.js build checks, Expo native compilation steps, and WXT zip generation on every PR.
+
+### Step 4: Refined Visuals & Accessibility
+- Ensure the floating extension toolbar complies with WCAG AA accessibility standards (Tab-navigable, screen-reader friendly).
+- Finalize the Framer Motion micro-animations so they perform smoothly at 60fps within the Shadow DOM.
+
+### Step 5: B2B & LTI Integrations
+- Implement LTI 1.3 standard pathways so schools can easily click "Add to Canvas/Moodle" to deploy the extension and synchronize their student rosters securely.
+
+---
+
+## Phase 3: Deployment Pipelines (Going Live)
+
+### 1. The Web Platform (synflow.in)
+- **Host:** Vercel (seamless Next.js App Router support).
+- **Database:** Supabase Cloud (Production instance in Mumbai region for faster response times in Kota/India).
+- **Domains:** Purchase and configure DNS for `.in` or `.com`.
+
+### 2. The Browser Extension (Primary Application)
+- Zip the `apps/extension/.output/chrome-mv3` folder.
+- Create a Google Chrome Developer account ($5 one-time fee).
+- Submit the extension. **Note:** Since we use `chrome.tabs`, it requires a manual privacy review by Google (often 3-5 days). We must link our privacy policy explicitly stating all data stays local.
+
+### 3. The Mobile Application (React Native)
+- Use **Expo Application Services (EAS)** to compile the production `.aab` (Android) and `.ipa` (iOS) files.
+- Submit to Google Play Store and Apple App Store.
+
+### 4. Telemetry & Crash Monitoring
+- Integrate a tool like **Sentry** early to catch frontend errors silently without disrupting the user flow.
