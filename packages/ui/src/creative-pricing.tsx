@@ -40,7 +40,7 @@ export const CreativePricing = () => {
                         </li>
                     </ul>
                 </div>
-                <LiquidButton className="w-full py-6 rounded-full text-black bg-white hover:bg-zinc-200">
+                <LiquidButton variant="white" size="xl" className="w-full">
                     Get Started
                 </LiquidButton>
             </div>
@@ -81,7 +81,7 @@ export const CreativePricing = () => {
                         </li>
                     </ul>
                 </div>
-                <LiquidButton className="w-full py-6 rounded-full text-white bg-blue-600 hover:bg-blue-500 shadow-lg shadow-blue-600/30">
+                <LiquidButton variant="default" size="xl" className="w-full shadow-blue-600/30">
                     Subscribe Now
                 </LiquidButton>
             </div>
@@ -117,7 +117,7 @@ export const CreativePricing = () => {
                         </li>
                     </ul>
                 </div>
-                <LiquidButton className="w-full py-6 rounded-full text-white bg-zinc-800 hover:bg-zinc-700">
+                <LiquidButton variant="dark" size="xl" className="w-full">
                     Contact Sales
                 </LiquidButton>
             </div>

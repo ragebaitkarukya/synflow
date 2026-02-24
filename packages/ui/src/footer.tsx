@@ -72,9 +72,10 @@ export function Footer() {
                                 className="w-full bg-white/5 border border-white/10 rounded-full px-5 py-3 text-sm text-white focus:outline-none focus:ring-1 focus:ring-blue-500 transition-all placeholder:text-zinc-500"
                             />
                             <LiquidButton
+                                variant="default"
                                 type="button"
                                 size="sm"
-                                className="absolute right-1 top-1 bottom-1 px-4 rounded-full text-sm font-medium bg-blue-600 text-white"
+                                className="absolute right-1 top-1 bottom-1 px-4"
                             >
                                 Join <ArrowRight className="w-4 h-4 ml-1" />
                             </LiquidButton>
