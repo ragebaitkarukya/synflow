@@ -1,4 +1,35 @@
-# SynFlow
+<p align="center">
+  <img src="docs/media/banner.png" alt="SynFlow, a reading ruler for wandering minds" width="100%">
+</p>
+
+<p align="center">
+  <img src="docs/media/logo.svg" alt="" width="44"><br>
+  <b>SynFlow</b><br>
+  A Chrome extension that notices when your focus slips and calms the page down.
+</p>
+
+<p align="center">
+  <a href="https://synflow-lilac.vercel.app"><b>Website</b></a> ·
+  <a href="https://synflow-lilac.vercel.app/synflow-extension.zip"><b>Download (86 KB)</b></a> ·
+  <a href="#install-it-no-web-store-needed">Install</a> ·
+  <a href="#the-tools-and-when-each-one-helps">Tools</a> ·
+  <a href="#how-its-put-together">How it works</a> ·
+  <a href="#privacy">Privacy</a>
+</p>
+
+<p align="center">
+  <img alt="Manifest V3" src="https://img.shields.io/badge/Chrome-Manifest_V3-141416?style=flat-square">
+  <img alt="WXT and React" src="https://img.shields.io/badge/WXT-React_19-141416?style=flat-square">
+  <img alt="Next.js 15" src="https://img.shields.io/badge/site-Next.js_15-141416?style=flat-square">
+  <img alt="No account" src="https://img.shields.io/badge/account-none-f5c33b?style=flat-square">
+  <img alt="Runs locally" src="https://img.shields.io/badge/data-stays_on_your_laptop-f5c33b?style=flat-square">
+</p>
+
+<p align="center">
+  <img src="docs/media/hero.jpg" alt="The SynFlow website hero, with a working reading ruler over a physics paragraph" width="100%">
+</p>
+
+---
 
 SynFlow is a Chrome extension for people with ADHD and dyslexia, and for anyone who loses their place reading on a screen. It watches for the signs that your focus is slipping, like hopping between tabs every few seconds or scrolling up and down without reading, and when that happens it calms the page down. A reading ruler follows your cursor and dims everything else. Words get a bold anchor. The page can read itself aloud, take on a soft tint, or hide YouTube until your study burst is over.
 
@@ -33,6 +64,21 @@ It started with students reading dense textbook chapters with five lecture tabs 
 | Focus bursts | 10, 12 or 15 minute timers. A thin bar across the top of every tab empties as time runs out, then a quiet note says to look away for a minute. | Starting is the hard part. A short, visible finish line makes it easier. |
 | Distraction shield | During a burst, sites on your blocklist (YouTube, Instagram, Reddit, X, TikTok and a few others by default) sit behind a calm card that says how many minutes are left. You can always click through. | You open a new tab "for a second" and lose twenty minutes. |
 | Simplify | Highlight a hard passage, right-click, choose *Simplify with SynFlow*. You get a one-line summary, a few short bullets and an everyday comparison. Facts, formulas and numbers are kept. | A sentence is so dense you've read it three times. |
+
+<table>
+<tr>
+<td width="36%" valign="top"><img src="docs/media/popup.png" alt="The SynFlow popup: fatigue meter, Focus Mode switch, tools, tints, bursts and today's stats"></td>
+<td valign="top">
+
+### The popup
+
+Everything lives behind the toolbar icon. The meter at the top is the fatigue score, and the switch under it is Focus Mode. Below that are the tools, the four tints, the burst timers and today's numbers.
+
+It's black and white on purpose, with one yellow for the things that are on. The idea is that the popup should be the calmest thing on your screen.
+
+</td>
+</tr>
+</table>
 
 **Today** in the popup shows how many minutes you spent in Focus Mode, how many tab hops it caught and how many bursts you finished. It resets each day and never leaves the browser.
 
@@ -127,20 +173,44 @@ A few decisions worth knowing about:
 
 ## The website
 
-`apps/web` is a single page built with Next.js 15, Tailwind CSS 4, GSAP, Lenis smooth scrolling, anime.js and two Hairline line drawings.
+`apps/web` is a single page built with Next.js 15, Tailwind CSS 4, GSAP, Lenis smooth scrolling, anime.js and two Hairline line drawings. It's live at **[synflow-lilac.vercel.app](https://synflow-lilac.vercel.app)**.
 
-The design is built around how ADHD and dyslexic readers actually read. The page is warm paper and ink, with one colour, a highlighter yellow, used only where your eye should go. The type is Lexend at 18px with a loose line height. Nothing is italic, nothing is justified, and nothing flashes.
+<p align="center">
+  <img src="docs/media/lens-ruler.jpg" alt="The lens chapter where the reading ruler slides in" width="49%">
+  <img src="docs/media/lens-bionic.jpg" alt="The lens chapter where words get a bold anchor" width="49%">
+</p>
+<p align="center">
+  <img src="docs/media/lens-shield.jpg" alt="The lens chapter where the burst timer runs out and the shield appears" width="49%">
+  <img src="docs/media/pricing.jpg" alt="Free and Pro plans" width="49%">
+</p>
+
+The design is built around how ADHD and dyslexic readers actually read. It uses very few colours: off-white paper, near-black ink and one highlighter yellow, used only where your eye should go. Small textures keep it from feeling flat: a fine film grain over everything, dot grids that fade out at the edges, hatching on the Pro card. The type is Lexend at 18px with a loose line height, with JetBrains Mono for numbers. Nothing is italic, nothing is justified, and nothing flashes.
 
 - The hero is a working copy of Focus Mode on a physics paragraph. The ruler follows your cursor or finger, and the controls do what the extension does.
 - A short statement fills in word by word as you scroll, and the highlighter sweeps across the key phrase.
+- A slow strip of things people read (textbooks, research papers, terms and conditions) scrolls past and pauses when you hover it.
 - *How it notices* is pinned while scrolling plays out a study session: tabs flicker, the page jitters, the fatigue meter climbs past 60, and Focus Mode fades in.
 - *The lens* is the centrepiece, a ring pinned in the middle of the screen while you scroll through six chapters. A scattered page settles, the ruler slides in, words go bold, read aloud highlights them one by one, the tint warms the page, and the burst timer runs down until the shield appears. Each chapter has the plain use case on the left and the spec on the right.
 - Two Hairline figures draw the ruler and a focus burst in isometric line.
-- Pricing shows the free plan and the Pro ideas, marked coming soon.
+- Pricing is two small cards: the free plan, and Pro marked coming soon.
+- The page ends on a ring of tick marks and one line, "Give your focus a ruler."
 - The logo is a lens: a circle with three lines, the middle one running straight through. It's one colour and works at 16px.
 - Motion respects `prefers-reduced-motion`, hover effects only run on devices with a real pointer, and the layout respects the notch and home-bar safe areas.
 
-Photographs are from Wikimedia Commons (CC BY 2.0 and CC BY-SA 4.0); credits are in the site footer.
+<table>
+<tr>
+<td width="30%" valign="top"><img src="docs/media/mobile.jpg" alt="SynFlow website on a phone"></td>
+<td valign="top">
+
+### On a phone
+
+The extension needs a desktop browser, but the site works on a phone. The ruler follows your finger, the sections stack in reading order, and the install section says plainly that you need a laptop to add it.
+
+Photographs are from Wikimedia Commons (CC BY 2.0 and CC BY-SA 4.0). Credits are in the site footer.
+
+</td>
+</tr>
+</table>
 
 ## Privacy
 
@@ -163,3 +233,10 @@ Permissions: `storage`, `tabs` (to notice tab changes) and `contextMenus` (for t
 ## A note on what this is
 
 SynFlow is a study aid. It doesn't diagnose or treat ADHD, dyslexia or anything else.
+
+---
+
+<p align="center">
+  <img src="docs/media/logo.svg" alt="" width="28"><br>
+  <sub>Made by Manas Dhanawat. Built for anyone who has read the same line three times.</sub>
+</p>

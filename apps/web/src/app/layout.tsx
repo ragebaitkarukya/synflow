@@ -18,6 +18,7 @@ export const viewport: Viewport = {
 }
 
 export const metadata: Metadata = {
+    metadataBase: new URL("https://synflow-lilac.vercel.app"),
     title: { default: "SynFlow: a calmer browser for students with ADHD and dyslexia", template: "%s · SynFlow" },
     description:
         "A free Chrome extension that notices when your focus slips and calms the page: a reading ruler, bionic text, soft tints and short focus bursts. Runs on your laptop.",
