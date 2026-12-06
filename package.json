@@ -1,10 +1,12 @@
 {
-  "name": " Synflow",
+  "name": "synflow",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "SynFlow: a focus layer for neurodivergent students. Browser extension and website.",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "package:ext": "sh scripts/package-extension.sh",
+    "dev:ext": "pnpm --filter @synflow/extension dev",
+    "dev:web": "pnpm --filter @synflow/web dev",
+    "build:web": "sh scripts/package-extension.sh && pnpm --filter @synflow/web build"
   },
   "keywords": [],
   "author": "",
@@ -14,5 +16,6 @@
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "typescript": "^5.9.3"
-  }
+  },
+  "private": true
 }

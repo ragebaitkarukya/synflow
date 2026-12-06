@@ -1,0 +1,14 @@
+/* Styles SynFlow adds to the page itself. Everything else lives in a shadow root. */
+b.synflow-b { font-weight: 700 !important; color: inherit !important; }
+
+html.synflow-type :is(p, li, td, dd, blockquote, figcaption) {
+  font-family: Verdana, "Atkinson Hyperlegible", Tahoma, Arial, sans-serif !important;
+  line-height: 1.8 !important;
+  letter-spacing: 0.03em !important;
+  word-spacing: 0.14em !important;
+  text-align: left !important;
+  font-style: normal !important;
+}
+
+/* the word being read aloud */
+::highlight(synflow-word) { background-color: #f2c14e; color: #1f1d1b; }

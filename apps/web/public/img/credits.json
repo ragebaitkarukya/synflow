@@ -1,0 +1,62 @@
+{
+ "note": "Credits for the photographs in this folder: photos.mjs credits prints the footer block for the ones the pages use.",
+ "photos": [
+  {
+   "file": "photo-f29679432-960.jpg",
+   "files": [
+    "photo-f29679432-500.jpg",
+    "photo-f29679432-960.jpg"
+   ],
+   "id": "f29679432",
+   "alt": "Study Break - Reading at Tulane University, 2009",
+   "by": "Tulane Public Relations",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Study_Break_-_Reading_at_Tulane_University,_2009.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f56442645-960.jpg",
+   "files": [
+    "photo-f56442645-500.jpg",
+    "photo-f56442645-960.jpg"
+   ],
+   "id": "f56442645",
+   "alt": "Summer - time to read 130501-F-FE537-0012",
+   "by": "Gina Randall",
+   "licence": "Public domain",
+   "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Summer_-_time_to_read_130501-F-FE537-0012.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f100898012.jpg",
+   "files": [
+    "photo-f100898012-500.jpg",
+    "photo-f100898012-960.jpg",
+    "photo-f100898012.jpg"
+   ],
+   "id": "f100898012",
+   "alt": "Study Areas on 3rd Floor at the HCC",
+   "by": "D00264450",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Study_Areas_on_3rd_Floor_at_the_HCC.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f133699571-960.jpg",
+   "files": [
+    "photo-f133699571-500.jpg",
+    "photo-f133699571-960.jpg"
+   ],
+   "id": "f133699571",
+   "alt": "Wikimedia Foundation Photography Collection 2023 006",
+   "by": "Wikimedia Foundation Staff and Contractors",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Wikimedia_Foundation_Photography_Collection_2023_006.jpg",
+   "source": "Wikimedia Commons"
+  }
+ ]
+}

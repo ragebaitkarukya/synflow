@@ -9,3 +9,11 @@ build/
 coverage/
 *.log
 .DS_Store
+.output/
+.wxt/
+.taste-skill/
+*.tsbuildinfo
+next-env.d.ts
+apps/web/hairline/*-look.png
+apps/web/hairline/*-blind.png
+apps/web/hairline/*-motion.png
