@@ -26,7 +26,7 @@ export function Preloader() {
         tl.add(el.querySelectorAll("[data-line]"), { scaleX: [0, 1], duration: 500, delay: stagger(70), ease: "outQuart" })
             .add(el.querySelector("[data-band]")!, { opacity: [0, 1], translateY: [-40, 0], duration: 600, ease: "outBack(1.4)" }, "-=150")
             .add(el.querySelectorAll("[data-line]:not([data-keep])"), { opacity: 0.25, duration: 400, ease: "outQuad" }, "-=350")
-            .add(el.querySelector("[data-keep]")!, { backgroundColor: ["#ece6d8", "#161513"], duration: 300 }, "<<")
+            .add(el.querySelector("[data-keep]")!, { backgroundColor: ["#141416", "#f7f7f5"], duration: 300 }, "<<")
         Promise.all([tl.then(() => {}), loaded]).then(() => {
             animate(el, { translateY: ["0%", "-100%"], duration: 750, ease: "inOutQuart", onComplete: done })
         })
@@ -34,11 +34,11 @@ export function Preloader() {
 
     const widths = [62, 78, 70, 84, 52]
     return (
-        <div ref={root} className="preloader fixed inset-0 z-[100] grid place-items-center bg-[var(--night)]" aria-hidden>
+        <div ref={root} className="preloader fixed inset-0 z-[100] grid place-items-center bg-[var(--paper)]" aria-hidden>
             <div className="relative grid w-[min(280px,70vw)] gap-3">
                 <div data-band className="absolute inset-x-[-14px] top-[calc(2*(10px+12px)-8px)] h-[26px] rounded-full bg-[var(--sun)] opacity-0" />
                 {widths.map((w, i) => (
-                    <span key={i} data-line data-keep={i === 2 ? "" : undefined} className="relative block h-[10px] origin-left rounded-full bg-[var(--cream)]" style={{ width: `${w}%` }} />
+                    <span key={i} data-line data-keep={i === 2 ? "" : undefined} className="relative block h-[10px] origin-left rounded-full bg-[var(--ink)]" style={{ width: `${w}%` }} />
                 ))}
             </div>
         </div>

@@ -74,7 +74,7 @@ export function NoticeScroll() {
                     <h2 className="text-[clamp(32px,4.4vw,54px)] font-medium leading-[1.04] tracking-[-0.03em]">It sees focus slipping before you do.</h2>
                     <ol className="mt-8 grid gap-3">
                         {STEPS.map((s) => (
-                            <li key={s.n} data-step className="group rounded-2xl border border-transparent p-4 opacity-45 transition-[opacity,background-color,border-color] duration-300 data-[on]:border-[var(--line)] data-[on]:bg-[#fbf9f4] data-[on]:opacity-100">
+                            <li key={s.n} data-step className="group rounded-2xl border border-transparent p-4 opacity-45 transition-[opacity,background-color,border-color] duration-300 data-[on]:border-[var(--line)] data-[on]:bg-[#ffffff] data-[on]:opacity-100">
                                 <div className="flex items-baseline gap-3">
                                     <span className="rounded-full bg-[var(--paper-2)] px-2 py-0.5 font-mono text-[12px] font-medium group-data-[on]:bg-[var(--sun)]">{s.n}</span>
                                     <span className="text-[18px] font-semibold">{s.t}</span>
@@ -85,10 +85,10 @@ export function NoticeScroll() {
                     </ol>
                 </div>
 
-                <div className="overflow-hidden rounded-[22px] border border-[var(--line)] bg-[#fbf9f4] shadow-[0_24px_60px_-36px_rgb(28_27_25/0.45)]">
+                <div className="overflow-hidden rounded-[22px] border border-[var(--line)] bg-[#ffffff] shadow-[0_24px_60px_-36px_rgb(20_20_22/0.45)]">
                     <div className="flex gap-1 overflow-hidden border-b border-[var(--line)] bg-[var(--paper)] px-3 pt-3">
                         {TABS.map((t) => (
-                            <span key={t} data-tab className="shrink-0 truncate rounded-t-lg px-3 py-2 text-[12px] text-[var(--muted)] data-[on]:bg-[#fbf9f4] data-[on]:font-medium data-[on]:text-[var(--ink)] max-sm:max-w-[90px]">{t}</span>
+                            <span key={t} data-tab className="shrink-0 truncate rounded-t-lg px-3 py-2 text-[12px] text-[var(--muted)] data-[on]:bg-[#ffffff] data-[on]:font-medium data-[on]:text-[var(--ink)] max-sm:max-w-[90px]">{t}</span>
                         ))}
                     </div>
                     <div className="flex items-center gap-3 border-b border-[var(--line)] px-5 py-3">

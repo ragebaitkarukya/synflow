@@ -15,7 +15,7 @@ export function LiveDemo() {
     const [ruler, setRuler] = useState(true)
     const [bionic, setBionic] = useState(true)
     const [type, setType] = useState(false)
-    const [tint, setTint] = useState<(typeof TINTS)[number]["id"]>("peach")
+    const [tint, setTint] = useState<(typeof TINTS)[number]["id"]>("off")
     const page = useRef<HTMLDivElement>(null)
     const band = useRef<HTMLDivElement>(null)
 
@@ -30,7 +30,7 @@ export function LiveDemo() {
     const wash = TINTS.find((t) => t.id === tint)!.wash
 
     return (
-        <div className="overflow-hidden rounded-[20px] border border-[var(--line)] bg-[#fbf9f4] shadow-[0_24px_60px_-36px_rgb(28_27_25/0.45)]">
+        <div className="overflow-hidden rounded-[20px] border border-[var(--line)] bg-[#ffffff] shadow-[0_24px_60px_-36px_rgb(20_20_22/0.45)]">
             <div className="flex items-center gap-2 border-b border-[var(--line)] bg-[var(--paper-2)] px-4 py-3">
                 <span className="h-3 w-3 rounded-full bg-[var(--ink)]/15" />
                 <span className="h-3 w-3 rounded-full bg-[var(--ink)]/15" />
@@ -57,9 +57,9 @@ export function LiveDemo() {
                     className={`pointer-events-none absolute inset-0 transition-opacity duration-300 ${ruler ? "opacity-100" : "opacity-0"}`}
                     style={{ ["--y" as string]: "45%" }}
                 >
-                    <div className="absolute inset-x-0 top-0 h-[calc(var(--y)-34px)] bg-[rgb(28_27_25/0.22)]" />
+                    <div className="absolute inset-x-0 top-0 h-[calc(var(--y)-34px)] bg-[rgb(20_20_22/0.12)]" />
                     <div className="absolute inset-x-0 top-[calc(var(--y)-34px)] h-[68px] border-y-2 border-[var(--sun)]" />
-                    <div className="absolute inset-x-0 bottom-0 top-[calc(var(--y)+34px)] bg-[rgb(28_27_25/0.22)]" />
+                    <div className="absolute inset-x-0 bottom-0 top-[calc(var(--y)+34px)] bg-[rgb(20_20_22/0.12)]" />
                 </div>
             </div>
 

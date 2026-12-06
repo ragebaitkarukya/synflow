@@ -30,13 +30,13 @@ export function Install() {
         {
             n: "1", c: "var(--tangerine)", t: "Download and unzip",
             d: "You get a folder called synflow. Keep it somewhere it won't be deleted, like Documents: Chrome loads it from there.",
-            ui: <div className="flex items-center gap-3 rounded-xl bg-[#fbf9f4] p-3 text-[13px]"><span className="grid h-9 w-9 place-items-center rounded-lg bg-[var(--paper)] font-mono text-[12px]">zip</span><span className="font-mono">synflow-extension.zip</span><span className="ml-auto text-[var(--muted)]">86 KB</span></div>,
+            ui: <div className="flex items-center gap-3 rounded-xl bg-[#ffffff] p-3 text-[13px]"><span className="grid h-9 w-9 place-items-center rounded-lg bg-[var(--paper)] font-mono text-[12px]">zip</span><span className="font-mono">synflow-extension.zip</span><span className="ml-auto text-[var(--muted)]">86 KB</span></div>,
         },
         {
             n: "2", c: "var(--sun)", t: "Open the extensions page",
             d: "Type this into the address bar. Chrome blocks links to it, so paste it yourself.",
             ui: (
-                <button onClick={copy} className="press flex w-full items-center gap-3 rounded-xl bg-[#fbf9f4] p-3 text-left text-[13px]">
+                <button onClick={copy} className="press flex w-full items-center gap-3 rounded-xl bg-[#ffffff] p-3 text-left text-[13px]">
                     <span className="font-mono">chrome://extensions</span>
                     <span className="ml-auto rounded-full bg-[var(--ink)] px-3 py-1 text-[12px] font-medium text-[var(--paper)]">{copied ? "Copied" : "Copy"}</span>
                 </button>
@@ -46,10 +46,10 @@ export function Install() {
             n: "3", c: "var(--mint)", t: "Turn on Developer mode",
             d: "The switch is in the top-right corner of that page.",
             ui: (
-                <div data-devmode className="group flex items-center justify-end gap-3 rounded-xl bg-[#fbf9f4] p-3 text-[13px]">
+                <div data-devmode className="group flex items-center justify-end gap-3 rounded-xl bg-[#ffffff] p-3 text-[13px]">
                     Developer mode
-                    <span className="relative h-5 w-9 rounded-full bg-[#cfcac0] transition-colors delay-300 duration-300 group-data-[on]:bg-[var(--sun)]">
-                        <i className="absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-[#fbf9f4] transition-transform delay-300 duration-300 ease-[var(--ease-out)] group-data-[on]:translate-x-4" />
+                    <span className="relative h-5 w-9 rounded-full bg-[#d4d4d8] transition-colors delay-300 duration-300 group-data-[on]:bg-[var(--sun)]">
+                        <i className="absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-[#ffffff] transition-transform delay-300 duration-300 ease-[var(--ease-out)] group-data-[on]:translate-x-4" />
                     </span>
                 </div>
             ),
@@ -57,7 +57,7 @@ export function Install() {
         {
             n: "4", c: "var(--sky)", t: "Load unpacked, then pin it",
             d: "Click Load unpacked, pick the synflow folder, then pin SynFlow from the puzzle-piece menu so it sits next to the address bar.",
-            ui: <div className="flex gap-2 rounded-xl bg-[#fbf9f4] p-3 text-[13px]"><span className="rounded-md border border-[var(--ink)] px-3 py-1.5 font-medium text-[var(--ink)]">Load unpacked</span><span className="rounded-md border border-[var(--line)] px-3 py-1.5 text-[var(--muted)]">Pack extension</span></div>,
+            ui: <div className="flex gap-2 rounded-xl bg-[#ffffff] p-3 text-[13px]"><span className="rounded-md border border-[var(--ink)] px-3 py-1.5 font-medium text-[var(--ink)]">Load unpacked</span><span className="rounded-md border border-[var(--line)] px-3 py-1.5 text-[var(--muted)]">Pack extension</span></div>,
         },
     ]
 

@@ -115,7 +115,7 @@ export function Lens() {
             .add(lines.filter((_, i) => i !== RULED), { opacity: 1, duration: 200 }, at(2))
             .add(bolds, { fontWeight: [400, 700], duration: 400, delay: stagger(8) }, at(2) + 150)
         // 03 read aloud: the highlight walks word by word
-            .add(aloud, { backgroundColor: ["rgba(242,193,78,0)", "rgba(242,193,78,1)", "rgba(242,193,78,0)"], duration: 260, delay: stagger(85) }, at(3) + 120)
+            .add(aloud, { backgroundColor: ["rgba(245,195,59,0)", "rgba(245,195,59,1)", "rgba(245,195,59,0)"], duration: 260, delay: stagger(85) }, at(3) + 120)
         // 04 tint
             .add($("[data-tint]"), { opacity: [0, 1], duration: 400 }, at(4) + 120)
         // 05 burst: the yellow arc runs down like the timer bar, then the shield comes up
@@ -132,16 +132,16 @@ export function Lens() {
 
     const ticks = Array.from({ length: 72 }, (_, i) => i)
     return (
-        <section ref={root} id="tools" className="group/lens relative bg-[var(--night)] text-[var(--cream)] h-[700vh] data-[reduced]:h-auto">
-            <div className="sticky top-0 flex h-[100dvh] items-center overflow-hidden pt-16 group-data-[reduced]/lens:static group-data-[reduced]/lens:h-auto group-data-[reduced]/lens:py-24">
+        <section ref={root} id="tools" className="group/lens relative bg-[var(--paper-2)] text-[var(--ink)] h-[700vh] data-[reduced]:h-auto">
+            <div className="dots sticky top-0 flex h-[100dvh] items-center overflow-hidden pt-16 group-data-[reduced]/lens:static group-data-[reduced]/lens:h-auto group-data-[reduced]/lens:py-24">
                 <div className="wrap grid w-full items-center gap-8 lg:grid-cols-[1fr_auto_0.8fr] lg:gap-12">
                     {/* chapter text */}
                     <div className="relative order-2 min-h-[230px] lg:order-1 lg:min-h-[300px]">
                         {CHAPTERS.map((c) => (
                             <article key={c.k} data-panel className="absolute inset-x-0 top-0 group-data-[reduced]/lens:static group-data-[reduced]/lens:mb-10">
-                                <p className="font-mono text-[13px] text-[var(--cream)]/55">{c.k} / 05</p>
+                                <p className="font-mono text-[13px] text-[var(--muted)]">{c.k} / 05</p>
                                 <h3 className="mt-3 max-w-[16ch] text-[clamp(28px,3.4vw,44px)] font-medium leading-[1.06] tracking-[-0.025em]">{c.t}</h3>
-                                <p className="mt-4 max-w-[46ch] text-[17px] leading-[1.65] text-[var(--cream)]/72">{c.d}</p>
+                                <p className="mt-4 max-w-[46ch] text-[17px] leading-[1.65] text-[var(--ink-2)]">{c.d}</p>
                             </article>
                         ))}
                     </div>
@@ -160,16 +160,16 @@ export function Lens() {
                                 <path data-arc d="M300 552 A252 252 0 0 1 48 300" stroke="currentColor" strokeOpacity=".5" strokeWidth="1.5" strokeDasharray="2 6" />
                                 <path data-arc d="M498 466 A252 252 0 0 1 380 539" stroke="currentColor" strokeOpacity=".8" strokeWidth="3" />
                             </g>
-                            <circle data-timer cx="300" cy="300" r="276" stroke="var(--sun)" strokeWidth="5" strokeLinecap="round" pathLength={1} strokeDasharray="1 1" strokeDashoffset="0" transform="rotate(-90 300 300)" />
+                            <circle data-timer cx="300" cy="300" r="276" stroke="var(--ink)" strokeWidth="3" strokeLinecap="round" pathLength={1} strokeDasharray="1 1" strokeDashoffset="0" transform="rotate(-90 300 300)" />
                             <circle cx="300" cy="300" r="240" stroke="currentColor" strokeOpacity=".18" />
                         </svg>
 
-                        <div className="absolute inset-[11%] overflow-hidden rounded-full bg-[var(--paper)] text-[var(--ink)] shadow-[inset_0_0_0_1px_rgb(0_0_0/0.08)]">
-                            <div data-tint className="pointer-events-none absolute inset-0 bg-[rgb(242_193_78/0.22)] opacity-0 mix-blend-multiply" />
+                        <div className="absolute inset-[11%] overflow-hidden rounded-full bg-white text-[var(--ink)] shadow-[0_0_0_1px_rgb(20_20_22/0.06),0_30px_60px_-30px_rgb(20_20_22/0.25)]">
+                            <div data-tint className="pointer-events-none absolute inset-0 bg-[rgb(245_195_59/0.22)] opacity-0 mix-blend-multiply" />
                             <div data-page className="absolute inset-0 grid place-content-center px-[14%]">
                                 {LINES.map((l, i) => (
                                     <div key={i} data-line={i} className="relative whitespace-nowrap text-[clamp(14px,2.2vw,21px)] leading-[1.9]">
-                                        {i === RULED && <span data-band className="absolute -inset-x-3 inset-y-0.5 -z-0 origin-left scale-x-0 rounded-md border-y-2 border-[var(--sun)] bg-[rgb(242_193_78/0.28)]" />}
+                                        {i === RULED && <span data-band className="absolute -inset-x-3 inset-y-0.5 -z-0 origin-left scale-x-0 rounded-md border-y-2 border-[var(--sun)] bg-[rgb(245_195_59/0.28)]" />}
                                         <span className="relative">
                                             {l.split(" ").map((w, j) => {
                                                 const cut = Math.ceil(w.replace(/[^\p{L}]/gu, "").length / 2)
@@ -184,7 +184,7 @@ export function Lens() {
                                 ))}
                             </div>
                             <div data-shield className="absolute inset-0 grid place-items-center opacity-0">
-                                <div className="max-w-[70%] rounded-2xl bg-[var(--night)] px-6 py-5 text-center text-[var(--cream)]">
+                                <div className="max-w-[70%] rounded-2xl bg-[var(--ink)] px-6 py-5 text-center text-[var(--paper)]">
                                     <p className="font-mono text-[12px] text-[var(--sun)]">youtube.com</p>
                                     <p className="mt-1 text-[clamp(16px,2vw,22px)] font-medium leading-[1.2]">7 min left. This site can wait.</p>
                                 </div>
@@ -194,20 +194,20 @@ export function Lens() {
 
                     {/* spec card + chapter index */}
                     <div className="order-3 hidden lg:block">
-                        <div className="relative h-[124px] rounded-xl border border-[var(--cream)]/12 p-4 font-mono text-[13px] leading-[1.75]">
+                        <div className="relative h-[124px] card rounded-xl p-4 font-mono text-[13px] leading-[1.75]">
                             {CHAPTERS.map((c) => (
-                                <pre key={c.k} data-spec className="absolute inset-4 text-[var(--cream)]/80">{c.spec.join("\n")}</pre>
+                                <pre key={c.k} data-spec className="absolute inset-4 text-[var(--ink-2)]">{c.spec.join("\n")}</pre>
                             ))}
                         </div>
                         <ol className="mt-6 grid gap-1 text-[14px]">
                             {CHAPTERS.map((c, i) => (
-                                <li key={c.k} data-step data-on={i === 0 ? "" : undefined} className="flex items-center gap-3 text-[var(--cream)]/40 transition-colors duration-200 data-[on]:text-[var(--cream)]">
+                                <li key={c.k} data-step data-on={i === 0 ? "" : undefined} className="flex items-center gap-3 text-[var(--muted)]/70 transition-colors duration-200 data-[on]:text-[var(--ink)]">
                                     <i className="h-px w-4 bg-current transition-[width] duration-300 [[data-on]>&]:w-8" />
                                     {c.t}
                                 </li>
                             ))}
                         </ol>
-                        <p data-end className="mt-8 text-[14px] text-[var(--cream)]/60 opacity-0">All six run on your laptop. Only Simplify, below, needs a key.</p>
+                        <p data-end className="mt-8 text-[14px] text-[var(--muted)] opacity-0">All six run on your laptop. Only Simplify, below, needs a key.</p>
                     </div>
                 </div>
             </div>
